@@ -1,3 +1,5 @@
+
+````markdown
 # 🚕 App Taxi - Votre Compagnon de Voyage Urbain
 
 Bienvenue sur le dépôt GitHub de **App Taxi**, une application de réservation de taxis innovante conçue pour simplifier vos déplacements urbains au **Maroc** et enrichir votre expérience touristique.  
@@ -109,3 +111,65 @@ Que vous soyez un résident local ou un visiteur, App Taxi vous connecte rapidem
 ```bash
 git clone https://github.com/DAOUDIHalima/app-taxi.git
 cd app-taxi
+````
+
+### 2. Backend
+
+```bash
+cd taxi-app-backend
+npm install
+npm start
+```
+
+### 3. Application Mobile (Client & Chauffeur)
+
+```bash
+cd ..
+cd taxi-app-frontend
+npm install
+```
+
+* Modifier les URLs backend dans `config.js`
+
+#### iOS
+
+```bash
+npx pod-install
+npx react-native run-ios
+```
+
+#### Android
+
+```bash
+npx react-native run-android
+```
+
+---
+
+## 🤝 Contribution
+
+Nous accueillons toutes les contributions !
+Merci de suivre les étapes :
+
+1. **Fork** le dépôt
+2. **Branche** : `git checkout -b feature/NomFonctionnalite`
+3. **Commit** : `git commit -m 'Ajout de ...'`
+4. **Push** : `git push origin feature/NomFonctionnalite`
+5. **Pull Request** 🚀
+
+---
+
+## 📄 Licence
+
+Ce projet est sous licence **MIT**. Voir le fichier `LICENSE` pour plus de détails.
+
+---
+
+## 📞 Contact
+
+📧 [support@apptaxi.com](mailto:support@apptaxi.com)
+
+---
+
+**App Taxi – Votre chemin, notre destination.**
+
