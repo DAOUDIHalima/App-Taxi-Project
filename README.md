@@ -1,5 +1,3 @@
-
-````markdown
 # 🚕 App Taxi - Votre Compagnon de Voyage Urbain
 
 Bienvenue sur le dépôt GitHub de **App Taxi**, une application de réservation de taxis innovante conçue pour simplifier vos déplacements urbains au **Maroc** et enrichir votre expérience touristique.  
@@ -111,8 +109,7 @@ Que vous soyez un résident local ou un visiteur, App Taxi vous connecte rapidem
 ```bash
 git clone https://github.com/DAOUDIHalima/app-taxi.git
 cd app-taxi
-````
-
+```
 ### 2. Backend
 
 ```bash
