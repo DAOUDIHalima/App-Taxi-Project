@@ -2,46 +2,46 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+import { sendSMS, sendEmail } from "../utils/sendCode.js";
+
 export const register = async (req, res) => {
-    try {
-        const { phone} = req.body;
+  try {
+    const { contact } = req.body;
 
-        const existingUser = await User.findOne({ phone });
-        if (existingUser) return res.status(400).json({ message: "Phone already exists" });
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const isPhone = /^\+?[1-9]\d{7,14}$/.test(contact);
 
-        const newUser = new User({
-            phone,
-        });
 
-        await newUser.save();
-
-        res.status(201).json({ message: "User registered successfully" });
-    } catch (error) {
-        res.status(500).json({ message: "Registration failed", error: error.message });
+    if (!isEmail && !isPhone) {
+      return res.status(400).json({ message: "Invalid email or phone number." });
     }
+
+    const existingUser = await User.findOne({
+      $or: [{ email: contact }, { phone: contact }],
+    });
+    if (existingUser) return res.status(400).json({ message: "User already exists" });
+
+    const newUser = new User(isEmail ? { email: contact } : { phone: contact });
+    await newUser.save();
+
+    const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+    // Store code somewhere (e.g. DB, Redis, or in user model temporarily)
+    newUser.verificationCode = verificationCode;
+    await newUser.save();
+
+    if (isPhone) {
+      await sendSMS(contact, verificationCode); // Use Twilio or similar
+    } else {
+      await sendEmail(contact, verificationCode); // Use Nodemailer or similar
+    }
+
+    res.status(201).json({ message: `Verification code sent to ${contact}` });
+  } catch (error) {
+    res.status(500).json({ message: "Registration failed", error: error.message });
+  }
 };
 
-export const login = async (req, res) => {
-    try {
-        const { email, password } = req.body;
-
-        const user = await User.findOne({ email });
-        if (!user) return res.status(400).json({ message: "Invalid email or password" });
-
-        const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) return res.status(400).json({ message: "Invalid email or password" });
-
-        const token = jwt.sign(
-            { id: user._id, isDriver: user.isDriver, isAdmin: user.isAdmin },
-            process.env.JWT_SECRET,
-            { expiresIn: "15d" }
-        );
-
-        res.status(200).json({ token, user });
-    } catch (error) {
-        res.status(500).json({ message: "Login failed", error: error.message });
-    }
-};
 export const createProfile = async (req, res) => {
     try {
         const { userId, name, email, password } = req.body;
